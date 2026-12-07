@@ -1,16 +1,17 @@
 package com.footballleague.controller;
 
 import java.util.List;
-import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.footballleague.exception.ResourceNotFoundException;
 import com.footballleague.entity.Player;
 import com.footballleague.service.PlayerService;
 
@@ -26,8 +27,9 @@ public class PlayerController {
 		return playSer.getPlayers();
 	}
 	@GetMapping("{id}")
-	public Optional<Player> getPlayer(@PathVariable Long id) {
-		return playSer.getPlayer(id);
+	public Player getPlayer(@PathVariable Long id) {
+		return playSer.getPlayer(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Player not found: " + id));
 	}
 	@PostMapping
 	public String save(@RequestBody Player p) {
@@ -37,11 +39,11 @@ public class PlayerController {
 	public String delete(@PathVariable Long id) {
 		return playSer.deletePlayer(id);
 	}
-	@GetMapping("{playerId}/{teamId}")
+	@PutMapping("{playerId}/{teamId}")
 	public String assignTeam(@PathVariable Long playerId, @PathVariable Long teamId) {
 		return playSer.assignTeam(playerId, teamId);
 	}
-	@GetMapping("remove/{playerId}")
+	@PutMapping("remove/{playerId}")
 	public String removeTeam(@PathVariable Long playerId) {
 		return playSer.removeTeam(playerId);
 	}}
