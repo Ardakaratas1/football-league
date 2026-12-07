@@ -5,8 +5,6 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.footballleague.exception.ResourceNotFoundException;
-
 import com.footballleague.entity.Player;
 import com.footballleague.entity.Team;
 import com.footballleague.repository.LeagueRepository;
@@ -34,8 +32,7 @@ public class TeamService {
 		return "Team saved!";
 	}
 	public String deleteTeam(Long id) {
-		Team team = teamRep.findById(id)
-				.orElseThrow(() -> new ResourceNotFoundException("Team not found: " + id));
+		Team team = teamRep.findById(id).get();
 		List<Player> players = team.getPlayers();
 
 		for (Player p : players) {
@@ -47,17 +44,14 @@ public class TeamService {
 		return "Team deleted!";
 	}
 	public String assignPlayer(Long teamId, Long playerId) {
-		Team team = teamRep.findById(teamId)
-				.orElseThrow(() -> new ResourceNotFoundException("Team not found: " + teamId));
-		Player player = playRep.findById(playerId)
-				.orElseThrow(() -> new ResourceNotFoundException("Player not found: " + playerId));
+		Team team = teamRep.findById(teamId).get();
+		Player player = playRep.findById(playerId).get();
 		player.setTeam(team);
 		playRep.save(player);
 		return "Player assigned!";
 	}
 	public String removePlayer(Long playerId) {
-		Player player = playRep.findById(playerId)
-				.orElseThrow(() -> new ResourceNotFoundException("Player not found: " + playerId));
+		Player player = playRep.findById(playerId).get();
 		player.setTeam(null);
 		playRep.save(player);
 
