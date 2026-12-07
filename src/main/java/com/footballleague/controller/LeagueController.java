@@ -43,4 +43,8 @@ public class LeagueController {
 	@PutMapping("remove/{teamId}")
 	public String removeTeam(@PathVariable Long teamId) {
 		return leagueSer.removeTeam(teamId);
+	}
+	@PutMapping("{id}")
+	public String update(@PathVariable Long id, @RequestBody League l) {
+		return leagueSer.updateLeague(id, l);
 	}}

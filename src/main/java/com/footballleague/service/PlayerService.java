@@ -10,6 +10,8 @@ import com.footballleague.entity.Team;
 import com.footballleague.repository.PlayerRepository;
 import com.footballleague.repository.TeamRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class PlayerService {
 
@@ -31,7 +33,7 @@ public class PlayerService {
 		playRep.save(p);
 		return "Player saved!";
 	}
-
+	@Transactional
 	public String deletePlayer(Long id) {
 		Player player = playRep.findById(id).get();
 		player.setTeam(null);
@@ -57,5 +59,19 @@ public class PlayerService {
 
 		return "Team removed from player!";
 	}
-
+	public List<Player> getPlayersByTeam(Long teamId) {
+		return playRep.findByTeamId(teamId);
+	}
+	public String updatePlayer(Long id, Player p) {
+		Player player = playRep.findById(id).get();
+		player.setFullName(p.getFullName());
+		player.setPosition(p.getPosition());
+		player.setNationality(p.getNationality());
+		player.setJerseyNumber(p.getJerseyNumber());
+		player.setAge(p.getAge());
+		player.setTransferValue(p.getTransferValue());
+		player.setTeam(p.getTeam());
+		playRep.save(player);
+		return "Player updated!";
+	}
 }

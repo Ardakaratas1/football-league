@@ -47,4 +47,8 @@ public class MatchController {
 	@PutMapping("{matchId}/players/remove/{playerId}")
 	public String removePlayer(@PathVariable Long matchId, @PathVariable Long playerId) {
 		return matchSer.removePlayer(matchId, playerId);
+	}
+	@PutMapping("{id}")
+	public String update(@PathVariable Long id, @RequestBody Match m) {
+		return matchSer.updateMatch(id, m);
 	}}

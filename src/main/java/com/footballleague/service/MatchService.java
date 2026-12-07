@@ -62,5 +62,15 @@ public class MatchService {
 		matchRep.save(match);
 		return "Player removed from match!";
 	}
-
+	public String updateMatch(Long id, Match m) {
+		Match match = matchRep.findById(id).get();
+		match.setMatchDate(m.getMatchDate());
+		match.setHomeScore(m.getHomeScore());
+		match.setAwayScore(m.getAwayScore());
+		match.setLeague(m.getLeague());
+		match.setHomeTeam(m.getHomeTeam());
+		match.setAwayTeam(m.getAwayTeam());
+		matchRep.save(match);
+		return "Match updated!";
+	}
 }

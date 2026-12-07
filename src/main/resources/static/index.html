@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Football League</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<aside class="sidebar">
+		<div class="brand">
+			<span class="logo">⚽</span>
+			<div>
+				<div class="brand-title">Football League</div>
+				<div class="brand-sub">Management Panel</div>
+			</div>
+		</div>
+
+		<nav class="tabs">
+			<button class="active" onclick="showTab('leagues', this)">🏆 Leagues</button>
+			<button onclick="showTab('teams', this)">🛡️ Teams</button>
+			<button onclick="showTab('players', this)">👤 Players</button>
+			<button onclick="showTab('matches', this)">📅 Matches</button>
+			<button onclick="showTab('standings', this)">📊 Standings</button>
+		</nav>
+
+		<div class="sidebar-footer">Spring Boot + MySQL</div>
+	</aside>
+
+	<main>
+		<header class="topbar">
+			<h1>Dashboard</h1>
+			<p>Manage leagues, teams, players and matches</p>
+		</header>
+
+		<div class="stats">
+			<div class="card green"><div class="icon">🏆</div><div><div class="number" id="statLeagues">0</div><div class="label">Leagues</div></div></div>
+			<div class="card blue"><div class="icon">🛡️</div><div><div class="number" id="statTeams">0</div><div class="label">Teams</div></div></div>
+			<div class="card orange"><div class="icon">👤</div><div><div class="number" id="statPlayers">0</div><div class="label">Players</div></div></div>
+			<div class="card purple"><div class="icon">📅</div><div><div class="number" id="statMatches">0</div><div class="label">Matches</div></div></div>
+		</div>
+
+		<section id="leagues" class="active">
+			<h2>Leagues</h2>
+			<form id="leagueForm">
+				<input id="leagueName" placeholder="League name" required>
+				<input id="leagueCountry" placeholder="Country" required>
+				<button type="submit">Add</button>
+				<button type="button" class="cancel" onclick="cancelEdit('leagueForm')">Cancel</button>
+			</form>
+			<div class="filters">
+				<input id="leagueSearch" placeholder="🔍 Search..." oninput="searchTable('leagueSearch', 'leagueTable')">
+			</div>
+			<table>
+				<thead>
+					<tr><th>ID</th><th>Name</th><th>Country</th><th>Process</th></tr>
+				</thead>
+				<tbody id="leagueTable"></tbody>
+			</table>
+		</section>
+
+		<section id="teams">
+			<h2>Teams</h2>
+			<form id="teamForm">
+				<input id="teamName" placeholder="Team name" required>
+				<input id="teamCity" placeholder="City">
+				<input id="teamManager" placeholder="Manager name">
+				<input id="teamValue" type="number" step="0.1" placeholder="Market value">
+				<select id="teamLeague">
+					<option value="">-- No league --</option>
+				</select>
+				<button type="submit">Add</button>
+				<button type="button" class="cancel" onclick="cancelEdit('teamForm')">Cancel</button>
+			</form>
+			<div class="filters">
+				<input id="teamSearch" placeholder="🔍 Search..." oninput="searchTable('teamSearch', 'teamTable')">
+				<select id="filterTeamLeague" onchange="loadTeams()">
+					<option value="">All leagues</option>
+				</select>
+			</div>
+			<table>
+				<thead>
+					<tr><th>ID</th><th>Name</th><th>City</th><th>Manager</th><th>Market Value</th><th>League</th><th>Process</th></tr>
+				</thead>
+				<tbody id="teamTable"></tbody>
+			</table>
+
+			<div id="squadBox" class="squad"></div>
+		</section>
+
+		<section id="players">
+			<h2>Players</h2>
+			<form id="playerForm">
+				<input id="playerName" placeholder="Full name" required>
+				<input id="playerPosition" placeholder="Position">
+				<input id="playerNationality" placeholder="Nationality">
+				<input id="playerNumber" type="number" placeholder="Jersey no">
+				<input id="playerAge" type="number" placeholder="Age">
+				<input id="playerValue" type="number" step="0.1" placeholder="Transfer value">
+				<select id="playerTeam">
+					<option value="">-- No team --</option>
+				</select>
+				<button type="submit">Add</button>
+				<button type="button" class="cancel" onclick="cancelEdit('playerForm')">Cancel</button>
+			</form>
+			<div class="filters">
+				<input id="playerSearch" placeholder="🔍 Search..." oninput="searchTable('playerSearch', 'playerTable')">
+				<select id="filterPlayerTeam" onchange="loadPlayers()">
+					<option value="">All teams</option>
+				</select>
+			</div>
+			<table>
+				<thead>
+					<tr><th>ID</th><th>Name</th><th>Position</th><th>Nationality</th><th>No</th><th>Age</th><th>Transfer Value</th><th>Apps</th><th>Team</th><th>Process</th></tr>
+				</thead>
+				<tbody id="playerTable"></tbody>
+			</table>
+		</section>
+
+		<section id="matches">
+			<h2>Matches</h2>
+			<form id="matchForm">
+				<input id="matchDate" type="date" required>
+				<select id="matchLeague" required>
+					<option value="">-- League --</option>
+				</select>
+				<select id="matchHome" required>
+					<option value="">-- Home team --</option>
+				</select>
+				<input id="matchHomeScore" type="number" placeholder="Home score">
+				<input id="matchAwayScore" type="number" placeholder="Away score">
+				<select id="matchAway" required>
+					<option value="">-- Away team --</option>
+				</select>
+				<button type="submit">Add</button>
+				<button type="button" class="cancel" onclick="cancelEdit('matchForm')">Cancel</button>
+			</form>
+			<div class="filters">
+				<input id="matchSearch" placeholder="🔍 Search..." oninput="searchTable('matchSearch', 'matchTable')">
+				<select id="filterMatchLeague" onchange="loadMatches()">
+					<option value="">All leagues</option>
+				</select>
+			</div>
+			<table>
+				<thead>
+					<tr><th>ID</th><th>Date</th><th>League</th><th>Home</th><th>Score</th><th>Away</th><th>Players</th><th>Process</th></tr>
+				</thead>
+				<tbody id="matchTable"></tbody>
+			</table>
+
+			<h3>Match Players</h3>
+			<form id="matchPlayerForm">
+				<select id="mpMatch" required>
+					<option value="">-- Match --</option>
+				</select>
+				<select id="mpPlayer" required>
+					<option value="">-- Player --</option>
+				</select>
+				<button type="submit">Add player</button>
+				<button type="button" onclick="removePlayerFromMatch()">Remove player</button>
+			</form>
+		</section>
+
+		<section id="standings">
+			<h2>Standings</h2>
+			<div class="filters">
+				<select id="standingsLeague" onchange="loadStandings()">
+					<option value="">-- Select league --</option>
+				</select>
+			</div>
+			<table>
+				<thead>
+					<tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr>
+				</thead>
+				<tbody id="standingsTable"></tbody>
+			</table>
+			<p class="legend">P: Played, W: Won, D: Drawn, L: Lost, GF: Goals for, GA: Goals against, GD: Goal difference, Pts: Points (Win = 3, Draw = 1)</p>
+		</section>
+
+	</main>
+
+	<script src="app.js"></script>
+</body>
+</html>
