@@ -1,5 +1,6 @@
 package com.footballleague.controller;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.footballleague.exception.ResourceNotFoundException;
 import com.footballleague.entity.League;
 import com.footballleague.service.LeagueService;
 
@@ -24,9 +24,8 @@ public class LeagueController {
 		return leagueSer.getLeagues();
 	}
 	@GetMapping("{id}")
-	public League getLeague(@PathVariable Long id) {
-		return leagueSer.getLeague(id)
-				.orElseThrow(() -> new ResourceNotFoundException("League not found: " + id));
+	public Optional<League> getLeague(@PathVariable Long id) {
+		return leagueSer.getLeague(id);
 	}
 	@PostMapping
 	public String save(@RequestBody League l) {
